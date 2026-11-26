@@ -8,5 +8,5 @@ fasta: /hps/nobackup/agb/rnacentral/chemicalprob/rnacentral-probing-references/r
 # the reference holds only RNAcentral ncRNAs, so mapped % measures the library; gate on read depth as for viral genomes
 rnacentral_gate_on_depth: true
 
-rfeval_reference: /hps/nobackup/agb/rnacentral/chemicalprob/rnacentral-probing-references/release28/escherichia_coli/rfeval/rrna_common.db
-rfeval_windows:   /hps/nobackup/agb/rnacentral/chemicalprob/rnacentral-probing-references/release28/escherichia_coli/rfeval/rrna_common.windows.tsv
+rfeval_reference: /hps/nobackup/agb/rnacentral/chemicalprob/rnacentral-probing-references/release28/escherichia_coli/rfeval/ncrna_families.db
+rfeval_windows:   /hps/nobackup/agb/rnacentral/chemicalprob/rnacentral-probing-references/release28/escherichia_coli/rfeval/ncrna_families.windows.tsv

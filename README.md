@@ -201,6 +201,33 @@ nextflow run main.nf \
 If `params/<dataset_id>-config.config` exists (process resources, which a params file
 cannot set), add `-c "${BASE}/rnacentral-probing-references/params/${DATASET_ID}-config.config"`.
 
+## Using the rf-eval results: selecting structures after the run
+
+The rf-eval sets keep every copy of each family (every GA hit), and every dataset of an
+organism is scored on the same families. A run's rf-eval output therefore has many copies
+of some families (e.g. hundreds of human tRNAs, most without a profile). Which structures
+count is decided after the run, per dataset, from its own coverage. **This selection has to
+be part of ingesting the results into the database** (not yet implemented); the paper's
+figures and the slope/intercept benchmark already apply it.
+
+1. **Families.** Use rRNAs and the small RNAs with one stable fold: tRNA, 5S, RNase P /
+   RNase MRP, tmRNA, SRP RNA (4.5S, 7S, 7SL), 6S, Y RNA and vault RNA. Leave out U1, U2, U4, U5
+   and U6 snRNA and 7SK: in the cell the U snRNAs pair with other RNAs (U4 with U6, U6 with U2,
+   U1 with the pre-mRNA) and 7SK switches between folds as it binds its protein partners, which
+   a single-molecule Rfam structure cannot describe.
+2. **One copy per family.** Keep the copy with the most measured positions in its window,
+   across the dataset's replicates and groups.
+3. **Coverage.** Keep a structure only if at least 70% of its probe-readable bases are
+   measured in every replicate. Readable bases are those the dataset's profiles report: A
+   and C for DMS, all four for SHAPE reagents.
+The database reports the rf-eval AUROC of every structure these steps keep; it does not
+select on it. Analyses that draw conclusions from the structures (such as the
+slope/intercept benchmark) additionally keep only those with AUROC ≥ 0.7.
+
+Reference implementation (paper-rnastruct): `figures_v2/pick_best_copy.py` (step 2),
+`jackknife_v2/make_tasks.py` (steps 1 and 2) and `jackknife_v2/add_readable_coverage.py`
+(step 3).
+
 ## How the eukaryote GTF is filtered
 
 `scripts/filter_rnacentral_gff3.py`, in order:

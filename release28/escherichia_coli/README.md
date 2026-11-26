@@ -33,8 +33,8 @@ and "MG1655 partial 16S/23S" records that are only 56–80 % identical to MG1655
 
 ```
 --transcriptome --fasta release28/escherichia_coli/reference/ECOLI_MG1655.transcriptome.fa \
---rfeval_reference release28/escherichia_coli/rfeval/rrna_common.db \
---rfeval_windows   release28/escherichia_coli/rfeval/rrna_common.windows.tsv
+--rfeval_reference release28/escherichia_coli/rfeval/ncrna_families.db \
+--rfeval_windows   release28/escherichia_coli/rfeval/ncrna_families.windows.tsv
 ```
 
 Rebuild the reference: `cd release<N>/escherichia_coli && python3 ../../scripts/escherichia_coli/build_ecoli_refs.py` (Biopython, network) writes the genome FASTA/GTF to `work/`; then, from the root,
@@ -64,6 +64,15 @@ are not MG1655 (6 substitutions in 16S, a 1 nt indel in 23S). Those runs keep
 Built by `scripts/build_rrna_common.py ecoli`, archived as run for release 27; it expects its inputs beside it, so adjust paths before rerunning (Docker, network).
 
 ```
---rfeval_reference release28/escherichia_coli/rfeval/rrna_common.db \
---rfeval_windows   release28/escherichia_coli/rfeval/rrna_common.windows.tsv
+--rfeval_reference release28/escherichia_coli/rfeval/ncrna_families.db \
+--rfeval_windows   release28/escherichia_coli/rfeval/ncrna_families.windows.tsv
 ```
+
+## ncRNA set (`rfeval/ncrna_families.*`)
+
+What runs are scored on: the `rrna_common` structures plus every GA hit of tRNA (RF00005), tmRNA (RF00023), RNase P RNA (RF00010), 4.5S SRP RNA (RF00169) and 6S RNA (RF00013) on the
+transcriptome records, built by `scripts/rfeval_small_rna.py escherichia_coli 28` (`cmsearch --cut_ga --toponly`,
+`SS_cons` projected with `cmalign` without pseudoknots, at least 0.15 bp/nt, identical copies
+pruned). Added in November 2026 so that bacteria and archaea are scored on more than rRNA, as human
+and yeast are. `MANIFEST-rfeval-ncrna_families.tsv` lists each structure's locus and bit score.
+55 structures: the 3 rRNAs, 48 tRNAs (51 hits, 3 identical copies pruned) and one each of tmRNA, RNase P, 4.5S and 6S.

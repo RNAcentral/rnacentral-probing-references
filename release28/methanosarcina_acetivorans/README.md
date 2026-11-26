@@ -21,8 +21,8 @@ Only the strain taxid 188937 is used, not the species taxid.
 
 ```
 --transcriptome --fasta release28/methanosarcina_acetivorans/reference/MACE_C2A.transcriptome.fa \
---rfeval_reference release28/methanosarcina_acetivorans/rfeval/rrna_common.db \
---rfeval_windows   release28/methanosarcina_acetivorans/rfeval/rrna_common.windows.tsv
+--rfeval_reference release28/methanosarcina_acetivorans/rfeval/ncrna_families.db \
+--rfeval_windows   release28/methanosarcina_acetivorans/rfeval/ncrna_families.windows.tsv
 ```
 
 Rebuild the reference: `cd release<N>/methanosarcina_acetivorans && python3 ../../scripts/methanosarcina_acetivorans/build_methanosarcina_refs.py` (Biopython, network) writes the genome FASTA/GTF to `work/`; then, from the root,
@@ -41,3 +41,12 @@ The three rRNAs of one complete 16S/23S/5S operon, built by `scripts/rfeval_rrna
 | `URS00000DD7E9_188937__5S_rRNA` | `URS00000DD7E9_188937` | 5–127 | chr:1077681-1077815 | 34 |
 
 For runs on `reference/MACE_C2A.transcriptome.fa` only.
+
+## ncRNA set (`rfeval/ncrna_families.*`)
+
+What runs are scored on: the `rrna_common` structures plus every GA hit of tRNA (RF00005), RNase P RNA (RF00373) and 7S SRP RNA (RF01857) on the
+transcriptome records, built by `scripts/rfeval_small_rna.py methanosarcina_acetivorans 28` (`cmsearch --cut_ga --toponly`,
+`SS_cons` projected with `cmalign` without pseudoknots, at least 0.15 bp/nt, identical copies
+pruned). Added in November 2026 so that bacteria and archaea are scored on more than rRNA, as human
+and yeast are. `MANIFEST-rfeval-ncrna_families.tsv` lists each structure's locus and bit score.
+53 structures: the 3 rRNAs, 48 tRNAs (49 hits, one under 0.15 bp/nt) and one each of RNase P and 7S SRP RNA.

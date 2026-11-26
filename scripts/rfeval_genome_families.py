@@ -14,28 +14,40 @@ ORGANISMS = {
         "families": {"RF00005": "tRNA", "RF00003": "U1_snRNA", "RF00004": "U2_snRNA", "RF00015": "U4_snRNA", "RF00020": "U5_snRNA",
                      "RF00026": "U6_snRNA", "RF00009": "RNase_P_RNA", "RF00030": "RNase_MRP_RNA"},
     },
+    # human: only records of the small-RNA classes (lncRNAs span tRNA genes on the genome route); genomic copies can differ from their URS, so sequences come from the genome
+    "homo_sapiens": {
+        "genome": "https://ftp.ensembl.org/pub/current_fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna_sm.primary_assembly.fa.gz",
+        "gtf": "homo_sapiens.GRCh38.filtered.gtf.gz",
+        "small_rna_only": True,
+        "families": {"RF00005": "tRNA", "RF00001": "5S_rRNA", "RF00003": "U1_snRNA", "RF00004": "U2_snRNA", "RF00015": "U4_snRNA",
+                     "RF00020": "U5_snRNA", "RF00026": "U6_snRNA", "RF00017": "7SL_RNA", "RF00100": "7SK_RNA", "RF00009": "RNase_P_RNA",
+                     "RF00030": "RNase_MRP_RNA", "RF00006": "vault_RNA", "RF00019": "Y_RNA"},
+    },
 }
 
 
-def read_genome(path):
+def read_genome(path, chroms=None):
     seqs, name, buf = {}, None, []
     for line in gzip.open(path, "rt"):
         if line.startswith(">"):
-            if name:
+            if name and (chroms is None or name in chroms):
                 seqs[name] = "".join(buf)
             name, buf = line[1:].split()[0], []
-        else:
+        elif chroms is None or name in chroms:
             buf.append(line.strip().upper())
-    seqs[name] = "".join(buf)
+    if chroms is None or name in chroms:
+        seqs[name] = "".join(buf)
     return seqs
 
 
-def transcripts(gtf, genome):
+def transcripts(gtf, genome, keep=None):
     exons, strand = {}, {}
     for line in gzip.open(gtf, "rt"):
         f = line.rstrip("\n").split("\t")
         if len(f) > 8 and f[2] == "exon":
             tid = re.search(r'transcript_id "([^"]+)"', f[8]).group(1)
+            if keep is not None and tid not in keep:
+                continue
             exons.setdefault(tid, []).append((f[0], int(f[3]), int(f[4])))
             strand[tid] = f[6]
     comp = str.maketrans("ACGTN", "TGCAN")
@@ -46,6 +58,18 @@ def transcripts(gtf, genome):
     return out
 
 
+def small_rna_ids(name, gtf):
+    # GTF transcripts of the small-RNA transcriptome's classes and listed rRNAs
+    from build_small_rna_transcriptome import ORGANISMS as SMALL, gtf_records
+    return {r["id"] for r in gtf_records(gtf, SMALL[name]["rrna"])}
+
+
+def keep_chroms(gtf, keep):
+    if keep is None:
+        return None
+    return {l.split("\t")[0] for l in gzip.open(gtf, "rt") if re.search(r'transcript_id "([^"]+)"', l) and re.search(r'transcript_id "([^"]+)"', l).group(1) in keep}
+
+
 def main():
     name, release = sys.argv[1], sys.argv[2]
     org, orgdir = ORGANISMS[name], os.path.join(f"release{release}", name)
@@ -54,7 +78,9 @@ def main():
     gpath = os.path.join(work, "genome.fa.gz")
     if not os.path.exists(gpath):
         urllib.request.urlretrieve(org["genome"], gpath)
-    seqs = transcripts(os.path.join(orgdir, "reference", org["gtf"]), read_genome(gpath))
+    gtf = os.path.join(orgdir, "reference", org["gtf"])
+    keep = small_rna_ids(name, gtf) if org.get("small_rna_only") else None
+    seqs = transcripts(gtf, read_genome(gpath, keep_chroms(gtf, keep)), keep)
     # every copy of a URS gets the same multimapped reads on the genome route, so score its lowest-numbered copy only
     reps = {}
     for tid in sorted(seqs, key=lambda t: (t.rsplit(".", 1)[0], int(t.rsplit(".", 1)[1]))):

@@ -50,8 +50,13 @@ take reads from host transcripts (STAR `AllBestScore`, no primary-only, MAPQ 0).
 
 ## rf-eval references
 
-- `rfeval/rrna_common.*`: 28S, 18S and 5.8S, scored in every genome-route human run (below).
-- `rfeval/small_rna.*`: every hit of 14 small-RNA families for runs on the small-RNA transcriptome (below).
+Every human run is scored on the same families: the nuclear rRNAs (28S, 18S, 5.8S, 5S) and 13
+small-RNA families. Each route has its own copy, because the windows are keyed on that route's
+transcript IDs.
+
+- `rfeval/ncrna_families.*`: genome-route runs (filtered GTF): `rrna_common` plus the small-RNA families (below).
+- `rfeval/small_rna.*`: runs on the small-RNA transcriptome: the same families (below).
+- `rfeval/rrna_common.*`: 28S, 18S and 5.8S only, the base of `ncrna_families`; no params file uses it on its own.
 
 ## Common rRNA set (`rfeval/rrna_common.*`)
 
@@ -138,8 +143,11 @@ kept (`MANIFEST-rfeval-small_rna.tsv`).
 | 7SL / 7SK | RF00017 / RF00100 | 54 / 137 | 53 / 133 |
 | RNase P / RNase MRP | RF00009 / RF00030 | 1 / 1 | 1 / 1 |
 | vault / Y RNA | RF00006 / RF00019 | 9 / 596 | 9 / 594 |
+| 5.8S / 28S rRNA | RF00002 / RF02543 | 2 / 3 | 1 / 1 (the `rrna_common` windows) |
 
-1,307 structures in all. In November 2026 the threshold rose from 0.10 to 0.15 bp/nt, dropping 42 U2, 22 U4, 3 7SK and 2 Y RNA copies, and one 7SL structure identical to another (URS0000AAEBD0, same as URS0000A9757C) was dropped; there were 1,377. Most snRNA, 7SK and Y RNA records are pseudogene copies with few or no
+1,309 structures in all. 5.8S and 28S were added in November 2026, so that every human run is
+scored on the same families; like 18S, each is taken on the rDNA unit `rrna_common` uses, and
+its structure is identical to the `rrna_common` one. Before that there were 1,307. In November 2026 the threshold rose from 0.10 to 0.15 bp/nt, dropping 42 U2, 22 U4, 3 7SK and 2 Y RNA copies, and one 7SL structure identical to another (URS0000AAEBD0, same as URS0000A9757C) was dropped; there were 1,377. Most snRNA, 7SK and Y RNA records are pseudogene copies with few or no
 reads; they cost nothing when unprofiled, but a profiled pseudogene can carry reads from its
 parent gene, so look at per-structure scores before reading much into a low class median. The
 earlier set (one structure per family) scored only 5S and 18S in rnastruct00040, because the
@@ -170,4 +178,26 @@ QC gate stays off until the mapped % on this reference has been checked.
 --bowtie_all false \
 --rfeval_reference release28/homo_sapiens/rfeval/small_rna.db \
 --rfeval_windows   release28/homo_sapiens/rfeval/small_rna.windows.tsv
+```
+
+## Genome-route small-RNA set (`rfeval/ncrna_families.*`)
+
+For runs on the filtered GTF (rnastruct00063 and the other total-RNA human runs), so that they are
+scored on the same families as the small-RNA transcriptome runs. Built by
+`scripts/rfeval_genome_families.py homo_sapiens 28`: the three `rrna_common` structures, then every
+GA hit of the 13 small-RNA families (as in `small_rna`, without 18S, which `rrna_common` holds) on
+GTF transcripts of the small-RNA transcriptome's classes and 5S. Only those classes are searched,
+because on this route lncRNA records span tRNA genes and their profiles do not fit the tRNA
+structure. Sequences are cut from the Ensembl GRCh38 primary assembly: a genomic copy can differ
+from its URS sequence (URS000063F87E, URS0000024D93), so the URS records cannot stand in for it.
+Each URS is scored on its lowest-numbered copy, as for yeast; copies share multimapped reads.
+
+1,440 structures after pruning (349 tRNA, 94 U1, 89 U2, 74 U4, 32 U5, 55 7SL, 133 7SK, 600 Y RNA,
+9 vault, one each of 5S, RNase P and RNase MRP, and the three rRNAs, less 4 identical copies). In
+rnastruct00063, 89 of them have a profile, and every one matches its transcript's sequence.
+
+```
+--gtf              release28/homo_sapiens/reference/homo_sapiens.GRCh38.filtered.gtf.gz \
+--rfeval_reference release28/homo_sapiens/rfeval/ncrna_families.db \
+--rfeval_windows   release28/homo_sapiens/rfeval/ncrna_families.windows.tsv
 ```
