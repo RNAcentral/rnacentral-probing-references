@@ -1,0 +1,2 @@
+set	structure	source	length	paired	crw	aligned	identity	crw_pairs	mapped_pairs	noncanonical	pseudoknot_pairs	dropped	relative
+rrna_common	URS000035C26F_4567.443__5S_rRNA	CRW	119	0.571	d.5.e.T.monococcum	1.0	0.975	37	34	3	0	0	yes

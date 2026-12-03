@@ -1,0 +1,3 @@
+set	structure	source	length	paired	crw	aligned	identity	crw_pairs	mapped_pairs	noncanonical	pseudoknot_pairs	dropped	relative
+rrna_common	URS00006DD47C_10090.3638184__18S_rRNA	CRW	1849	0.474	d.16.e.M.musculus	0.996	0.996	515	438	50	8	0	no
+rrna_common	URS000064027A_10090.7591433__5S_rRNA	CRW	119	0.588	d.5.e.M.musculus	1.0	1.0	37	35	2	0	0	no

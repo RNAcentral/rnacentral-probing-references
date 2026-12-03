@@ -1,0 +1,5 @@
+set	structure	source	length	paired	crw	aligned	identity	crw_pairs	mapped_pairs	noncanonical	pseudoknot_pairs	dropped	relative
+rrna_common	URS0000868510_36329.431__18S_rRNA	CRW	1607	0.502	d.16.e.P.falciparum.A	1.0	1.0	550	403	31	8	0	no
+rrna_common	URS0000868556_36329.438__5.8S_rRNA	CRW	146	0.274	d.23.e.P.falciparum.A	1.0	0.993	1091	20	1	0	0	no
+rrna_common	URS0000290BFA_36329.441__28S_rRNA	CRW	3787	0.512	d.23.e.P.falciparum.A	0.998	0.998	1091	970	59	19	0	no
+rrna_common	URS000080E122_36329.1373__5S_rRNA	CRW	118	0.593	d.5.e.P.falciparum	0.992	1.0	36	35	1	0	0	no

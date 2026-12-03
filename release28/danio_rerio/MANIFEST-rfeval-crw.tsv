@@ -1,0 +1,2 @@
+set	structure	source	length	paired	crw	aligned	identity	crw_pairs	mapped_pairs	noncanonical	pseudoknot_pairs	dropped	relative
+rrna_common	URS00006D7FFF_7955.63381__5.8S_rRNA	CRW	154	0.26	b.23.e.H.sapiens	0.994	0.974	1015	20	1	0	0	yes

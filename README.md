@@ -147,20 +147,35 @@ releases) as the GTFs. Each transcript is reported as:
 The script exits 1 if anything is left for you to resolve. A URS fixes the
 sequence, so window coordinates stay valid under any ID that shares it.
 
-**rRNA structures come from CRW, not Rfam.** Where the [Comparative RNA
-Web](https://crw-site.chemistry.gatech.edu/) has the organism (*E. coli* 16S, 23S
-and 5S; human and yeast 18S, 25S/28S, 5.8S and 5S; *M. acetivorans* 5S from its
-closest CRW relative, *M. barkeri*), `rfeval_crw.py` replaces the Rfam projection in
-every rf-eval set of the organism. It aligns each window to the CRW sequence (both
-at least 95 % aligned and identical), keeps canonical pairs only, writes crossing
-pairs as pseudoknot brackets (`[]{}<>`) and leaves a base
-unpaired when its partner lies outside the window. The 5.8S is kept although that
-leaves it 26–27 % paired (its other pairs are to the 25S/28S), so the builders'
-30 % rule would drop it: run `rfeval_crw.py` after any builder, never before. It
-rewrites the sets in place, updates their manifests' `base_pairs`, and lists every
-swap in `MANIFEST-rfeval-crw.tsv`; a second run changes nothing. CRW structures
-agree better with probing data than the Rfam projections in every rRNA family
-(benchmark in the rf-jackknife reports, reference set 3).
+**rRNA structures come from CRW, not Rfam.** `rfeval_crw.py` replaces the Rfam
+projection of every rRNA in an organism's rf-eval sets with a structure from the
+[Comparative RNA Web](https://crw-site.chemistry.gatech.edu/) (`scripts/crw/`, from the
+CRW2 16S, 23S and 5S archives), chosen by one rule: the organism's own CRW structure
+if it maps at 95 % or more of the window aligned and 95 % identity, else the closest
+CRW relative that does, else Rfam stays. It aligns each window to the CRW sequence,
+keeps canonical pairs only, writes crossing pairs as pseudoknot brackets (`[]{}<>`)
+and leaves a base unpaired when its partner lies outside the window. LSU files hold
+the 5.8S as well as the 25S/28S.
+
+- From the organism's own CRW structures: *E. coli*, *B. subtilis* (16S, 23S),
+  *L. monocytogenes* (16S, 23S), human, mouse, yeast, *Arabidopsis* (18S, 5.8S, 25S),
+  rice and *P. falciparum* (the A-type rDNA unit).
+- From a relative: *P. savastanoi* (16S *P. putida*, 23S *P. aeruginosa*, 5S
+  *P. fluorescens*), *M. acetivorans* 5S (*M. barkeri*), *Arabidopsis* 5S
+  (*B. vulgaris*), wheat 5S (*T. monococcum*) and zebrafish 5.8S (human), each at
+  95.9–97.5 % identity.
+- Rfam stays where nothing passes: *B. subtilis* 5S (93.9 % to its own CRW 5S, a
+  different operon), *L. monocytogenes* 5S, *M. acetivorans* 16S and 23S, zebrafish
+  18S, 28S and 5S (93 % at best), and wheat's 18S and 26S records, which are
+  chloroplast 16S and 23S (98.6 % and 98.1 % to maize chloroplast rRNA).
+
+The 5.8S is kept although its CRW structure is only 24–27 % paired (its other pairs
+are to the 25S/28S), so the builders' 30 % rule would drop it: run `rfeval_crw.py`
+after any builder, never before. It rewrites the sets in place, updates their
+manifests' `base_pairs`, and lists every rRNA with its source in
+`MANIFEST-rfeval-crw.tsv`; a second run changes nothing. CRW structures agree better
+with probing data than the Rfam projections in every rRNA family (benchmark in the
+rf-jackknife reports, reference set 3).
 
 ```
 python3 scripts/rfeval_crw.py homo_sapiens 28

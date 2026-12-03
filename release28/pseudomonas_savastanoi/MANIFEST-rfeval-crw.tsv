@@ -1,0 +1,4 @@
+set	structure	source	length	paired	crw	aligned	identity	crw_pairs	mapped_pairs	noncanonical	pseudoknot_pairs	dropped	relative
+rrna_common	URS0000887589_264730__16S_rRNA	CRW	1539	0.578	d.16.b.P.putida	0.992	0.972	476	445	28	9	0	yes
+rrna_common	URS000013225D_264730__23S_rRNA	CRW	2893	0.564	d.23.b.P.aeruginosa	0.998	0.959	867	816	48	25	0	yes
+rrna_common	URS000048AB4C_264730__5S_rRNA	CRW	116	0.603	d.5.b.P.fluorescens	1.0	0.974	40	35	3	0	0	yes

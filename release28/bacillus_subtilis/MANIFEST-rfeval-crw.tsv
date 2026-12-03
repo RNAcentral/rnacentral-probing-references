@@ -1,0 +1,4 @@
+set	structure	source	length	paired	crw	aligned	identity	crw_pairs	mapped_pairs	noncanonical	pseudoknot_pairs	dropped	relative
+rrna_common	URS0000803274_224308__16S_rRNA	CRW	1550	0.581	d.16.b.B.subtilis.GEN	1.0	0.999	476	450	26	8	0	no
+rrna_common	URS00007FE5A7_224308__23S_rRNA	CRW	2928	0.57	d.23.b.B.subtilis	0.998	0.995	871	835	36	22	0	no
+rrna_common	URS00004E2288_224308__5S_rRNA	Rfam	116	0.586	d.5.b.B.subtilis	0.991	0.939	38	32	5	0	0	no

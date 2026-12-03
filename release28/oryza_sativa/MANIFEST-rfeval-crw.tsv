@@ -1,0 +1,5 @@
+set	structure	source	length	paired	crw	aligned	identity	crw_pairs	mapped_pairs	noncanonical	pseudoknot_pairs	dropped	relative
+rrna_common	URS000035D754_39947.17217__18S_rRNA	CRW	1811	0.499	d.16.e.O.sativa	0.999	0.996	506	452	53	8	0	no
+rrna_common	URS00006A9AE4_39947.17356__5.8S_rRNA	CRW	156	0.256	d.23.e.O.sativa	1.0	1.0	1012	20	3	0	0	no
+rrna_common	URS0000BFF4C1_39947.17383__25S_rRNA	CRW	3383	0.52	d.23.e.O.sativa	0.996	0.994	1012	879	67	0	0	no
+rrna_common	URS0000C4C995_39947.4391__5S_rRNA	CRW	120	0.567	d.5.e.O.sativa.1	0.992	0.992	37	34	3	0	0	no

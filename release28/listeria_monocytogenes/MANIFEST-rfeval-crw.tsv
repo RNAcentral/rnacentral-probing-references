@@ -1,0 +1,3 @@
+set	structure	source	length	paired	crw	aligned	identity	crw_pairs	mapped_pairs	noncanonical	pseudoknot_pairs	dropped	relative
+rrna_common	URS00009C7867_169963__16S_rRNA	CRW	1550	0.582	d.16.b.L.monocytogenes	1.0	0.967	479	451	28	8	0	no
+rrna_common	URS00019CA5B9_169963__23S_rRNA	CRW	2932	0.564	d.23.b.L.monocytogenes.1	0.998	0.999	868	827	41	24	0	no
