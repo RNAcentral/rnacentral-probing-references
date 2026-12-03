@@ -1,0 +1,12 @@
+set	structure	length	paired	crw	aligned	identity	crw_pairs	mapped_pairs	noncanonical	pseudoknot_pairs	dropped
+ncrna_families	URS0000ABD879_9606.1785618__5.8S_rRNA	153	0.261	b.23.e.H.sapiens	1.0	1.0	1015	20	1	0	0
+ncrna_families	URS0000ABD879_9606.1785618__18S_rRNA	1869	0.494	d.16.e.H.sapiens	1.0	1.0	517	462	54	8	0
+ncrna_families	URS0000ABD87F_9606.1800971__28S_rRNA	5063	0.354	b.23.e.H.sapiens	0.99	0.998	1015	896	58	0	0
+ncrna_families	URS00000F9D45_9606.245976__5S_rRNA	119	0.588	d.5.e.H.sapiens.2	1.0	1.0	37	35	2	0	0
+rrna_common	URS0000ABD879_9606.1785618__5.8S_rRNA	153	0.261	b.23.e.H.sapiens	1.0	1.0	1015	20	1	0	0
+rrna_common	URS0000ABD879_9606.1785618__18S_rRNA	1869	0.494	d.16.e.H.sapiens	1.0	1.0	517	462	54	8	0
+rrna_common	URS0000ABD87F_9606.1800971__28S_rRNA	5063	0.354	b.23.e.H.sapiens	0.99	0.998	1015	896	58	0	0
+small_rna	URS00000F9D45_9606__5S_rRNA	119	0.588	d.5.e.H.sapiens.2	1.0	1.0	37	35	2	0	0
+small_rna	URS0000ABD879_9606__18S_rRNA	1869	0.494	d.16.e.H.sapiens	1.0	1.0	517	462	54	8	0
+small_rna	URS0000ABD879_9606__5.8S_rRNA	153	0.261	b.23.e.H.sapiens	1.0	1.0	1015	20	1	0	0
+small_rna	URS0000ABD87F_9606__28S_rRNA	5063	0.354	b.23.e.H.sapiens	0.99	0.998	1015	896	58	0	0

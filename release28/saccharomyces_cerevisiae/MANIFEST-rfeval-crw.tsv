@@ -1,0 +1,13 @@
+set	structure	length	paired	crw	aligned	identity	crw_pairs	mapped_pairs	noncanonical	pseudoknot_pairs	dropped
+ncrna_families	URS00005F2C2D_559292.457__18S_rRNA	1800	0.503	d.16.e.S.cerevisiae	1.0	1.0	499	453	46	8	0
+ncrna_families	URS00001BF64E_559292.440__5.8S_rRNA	154	0.273	d.23.e.S.cerevisiae	1.0	1.0	1066	21	1	0	0
+ncrna_families	URS000061F377_559292.419__25S_rRNA	3393	0.558	d.23.e.S.cerevisiae	1.0	1.0	1066	946	59	55	0
+ncrna_families	URS000055688D_559292.469__5S_rRNA	121	0.579	d.5.e.S.cerevisiae	0.975	1.0	37	35	2	0	0
+rrna_common	URS00005F2C2D_559292.457__18S_rRNA	1800	0.503	d.16.e.S.cerevisiae	1.0	1.0	499	453	46	8	0
+rrna_common	URS00001BF64E_559292.440__5.8S_rRNA	154	0.273	d.23.e.S.cerevisiae	1.0	1.0	1066	21	1	0	0
+rrna_common	URS000061F377_559292.419__25S_rRNA	3393	0.558	d.23.e.S.cerevisiae	1.0	1.0	1066	946	59	55	0
+rrna_common	URS000055688D_559292.469__5S_rRNA	121	0.579	d.5.e.S.cerevisiae	0.975	1.0	37	35	2	0	0
+small_rna	URS000055688D_559292__5S_rRNA	121	0.579	d.5.e.S.cerevisiae	0.975	1.0	37	35	2	0	0
+small_rna	URS00005F2C2D_559292__18S_rRNA	1800	0.503	d.16.e.S.cerevisiae	1.0	1.0	499	453	46	8	0
+small_rna	URS00001BF64E_559292__5.8S_rRNA	154	0.273	d.23.e.S.cerevisiae	1.0	1.0	1066	21	1	0	0
+small_rna	URS000061F377_559292__25S_rRNA	3393	0.558	d.23.e.S.cerevisiae	1.0	1.0	1066	946	59	55	0

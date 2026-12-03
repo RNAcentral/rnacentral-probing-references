@@ -1,0 +1,3 @@
+set	structure	length	paired	crw	aligned	identity	crw_pairs	mapped_pairs	noncanonical	pseudoknot_pairs	dropped
+ncrna_families	URS00000DD7E9_188937__5S_rRNA	123	0.553	d.5.a.M.barkeri	0.984	0.975	43	34	5	0	0
+rrna_common	URS00000DD7E9_188937__5S_rRNA	123	0.553	d.5.a.M.barkeri	0.984	0.975	43	34	5	0	0

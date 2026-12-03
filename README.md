@@ -15,6 +15,8 @@ scripts/                     reused for every release
   check_rfeval_ids.py        checks rf-eval windows against a new release's GTF
   rfeval_*.py                rf-eval builders for new organisms (rRNA, viral elements, small RNAs)
   rrna_cm/                   the Rfam models the rf-eval builders search with
+  rfeval_crw.py              swaps rf-eval rRNA structures for CRW ones; run after any rf-eval builder
+  crw/                       the CRW bpseq files rfeval_crw.py maps
   <organism>/                that organism's builder(s), plus the archived rf-eval builders
 params/                      nf-core/rnastructurome params, one <dataset_id>-params.yaml per dataset
 release27/
@@ -144,6 +146,25 @@ releases) as the GTFs. Each transcript is reported as:
 
 The script exits 1 if anything is left for you to resolve. A URS fixes the
 sequence, so window coordinates stay valid under any ID that shares it.
+
+**rRNA structures come from CRW, not Rfam.** Where the [Comparative RNA
+Web](https://crw-site.chemistry.gatech.edu/) has the organism (*E. coli* 16S, 23S
+and 5S; human and yeast 18S, 25S/28S, 5.8S and 5S; *M. acetivorans* 5S from its
+closest CRW relative, *M. barkeri*), `rfeval_crw.py` replaces the Rfam projection in
+every rf-eval set of the organism. It aligns each window to the CRW sequence (both
+at least 95 % aligned and identical), keeps canonical pairs only, writes crossing
+pairs as pseudoknot brackets (`[]{}<>`) and leaves a base
+unpaired when its partner lies outside the window. The 5.8S is kept although that
+leaves it 26–27 % paired (its other pairs are to the 25S/28S), so the builders'
+30 % rule would drop it: run `rfeval_crw.py` after any builder, never before. It
+rewrites the sets in place, updates their manifests' `base_pairs`, and lists every
+swap in `MANIFEST-rfeval-crw.tsv`; a second run changes nothing. CRW structures
+agree better with probing data than the Rfam projections in every rRNA family
+(benchmark in the rf-jackknife reports, reference set 3).
+
+```
+python3 scripts/rfeval_crw.py homo_sapiens 28
+```
 
 ### 4. Point the params files at the new release
 

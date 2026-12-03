@@ -1,0 +1,7 @@
+set	structure	length	paired	crw	aligned	identity	crw_pairs	mapped_pairs	noncanonical	pseudoknot_pairs	dropped
+ncrna_families	NC_000913.3__16S_rRNA	1542	0.593	d.16.b.E.coli	1.0	0.996	478	457	21	9	0
+ncrna_families	NC_000913.3__23S_rRNA	2904	0.57	d.23.b.E.coli	1.0	0.993	869	828	41	24	0
+ncrna_families	NC_000913.3__5S_rRNA	116	0.603	d.5.b.E.coli	1.0	1.0	40	35	3	0	0
+rrna_common	NC_000913.3__16S_rRNA	1542	0.593	d.16.b.E.coli	1.0	0.996	478	457	21	9	0
+rrna_common	NC_000913.3__23S_rRNA	2904	0.57	d.23.b.E.coli	1.0	0.993	869	828	41	24	0
+rrna_common	NC_000913.3__5S_rRNA	116	0.603	d.5.b.E.coli	1.0	1.0	40	35	3	0	0
