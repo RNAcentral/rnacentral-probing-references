@@ -26,7 +26,8 @@ in (`--mapali --mapstr`) so the pseudoknot annotation survives, then
 projected: 5 nested pairs as `()`, 6 pseudoknot pairs as `[]`. The dengue and
 human builds drop pseudoknots to stay comparable with R2DT; there is no R2DT
 arm for influenza and for this family the pseudoknot *is* the structure, so it
-is kept. The pipeline scores it, but runs need `rfeval_keep_pseudoknots = true`.
+is kept. The pipeline scores it, as rf-eval keeps pseudoknots by default (do
+not set `--rfeval_drop_pseudoknots`).
 
 | structure | segment | accession | span | nt | bp | pk bp | Rfam | E |
 |---|---|---|---|---|---|---|---|---|
@@ -58,8 +59,7 @@ rf-eval rebuild: `scripts/influenza_a_virus/build_rfeval_refs.py`, archived as r
 nextflow run . -profile <…> -resume \
   --transcriptome --fasta release28/influenza_a_virus/reference/IAV_WSN1933.transcriptome.fa \
   --rfeval_reference release28/influenza_a_virus/rfeval/iav_elements.db \
-  --rfeval_windows   release28/influenza_a_virus/rfeval/iav_elements.windows.tsv \
-  --rfeval_keep_pseudoknots true
+  --rfeval_windows   release28/influenza_a_virus/rfeval/iav_elements.windows.tsv
 ```
 
 Swap `IAV_WSN1933` for `IAV_PR8` for rnastruct00014, 00134 and 00135; the window

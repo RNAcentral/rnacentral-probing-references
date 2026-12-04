@@ -142,8 +142,8 @@ The aim is a small, certain yardstick.
   is E ≤ 0.01, not GA. Filter in code; never edit a `.db` by hand.
 - **Structure.** Align each hit with `cmalign --mapali <seed> --mapstr` and project
   the family `SS_cons` (`project_ss_cons.py`). Drop pseudoknots unless the family
-  *is* the pseudoknot (influenza RF01099; the run then needs
-  `rfeval_keep_pseudoknots = true`). Keep only structures with at least
+  *is* the pseudoknot (influenza RF01099; rf-eval keeps pseudoknots by
+  default, so the run must not set `--rfeval_drop_pseudoknots`). Keep only structures with at least
   0.15 base pairs per nucleotide (30% of nucleotides paired): Rfam projections
   below that are mostly loops from pairs lost in the consensus, not real structure.
   Then keep one of any identical copies (sequence and structure) a run would score
