@@ -25,6 +25,7 @@ CRW = {("escherichia_coli", "16S"): OWN("d.16.b.E.coli"), ("escherichia_coli", "
        ("oryza_sativa", "18S"): OWN("d.16.e.O.sativa"), ("oryza_sativa", "25S"): OWN("d.23.e.O.sativa"), ("oryza_sativa", "5.8S"): OWN("d.23.e.O.sativa"),
        ("oryza_sativa", "5S"): OWN("d.5.e.O.sativa.1", "d.5.e.O.sativa.2"),
        ("triticum_turgidum", "5S"): [[], ["d.5.e.T.monococcum", "d.5.e.O.sativa.1"]],
+       ("triticum_turgidum", "chloroplast_16S"): [[], ["d.16.c.Z.mays"]], ("triticum_turgidum", "chloroplast_23S"): [[], ["d.23.c.Z.mays"]],
        ("plasmodium_falciparum", "18S"): OWN("d.16.e.P.falciparum.A", "d.16.e.P.falciparum.S"),
        ("plasmodium_falciparum", "28S"): OWN("d.23.e.P.falciparum.A", "d.23.e.P.falciparum.S"),
        ("plasmodium_falciparum", "5.8S"): OWN("d.23.e.P.falciparum.A", "d.23.e.P.falciparum.S"), ("plasmodium_falciparum", "5S"): OWN("d.5.e.P.falciparum")}
@@ -39,6 +40,9 @@ def read_bpseq(path):
         f = line.split()
         if len(f) == 3 and f[0].isdigit():
             i, j = int(f[0]) - 1, int(f[2]) - 1
+            # some files hold several versions of the structure one after another; keep the first
+            if i < len(seq):
+                break
             seq.append(f[1].upper().replace("T", "U"))
             if j >= 0:
                 pairs[i] = j

@@ -38,7 +38,7 @@ Biotypes kept: rRNA 577, tRNA 447, misc_RNA 7, snoRNA 1.
 
 ## rf-eval references
 
-- `rfeval/rrna_common.*`: 18S, 26S and 5S (below). No 5.8S reached GA inside the rDNA unit.
+- `rfeval/rrna_common.*`: chloroplast 16S, chloroplast 23S and 5S (below). No nuclear 18S, 26S or 5.8S is in the set.
 
 ## Common rRNA set (`rfeval/rrna_common.*`)
 
@@ -51,14 +51,22 @@ without pseudoknots, and only structures of at least 0.15 bp/nt (30% of nucleoti
 
 | structure | transcript (filtered GTF) | window | locus | bp |
 |---|---|---|---|---|
-| `URS00007DC593_4567.200__18S_rRNA` | `URS00007DC593_4567.200` | 8–1485 | 1B:29877319-29878810 | 388 |
-| `URS00007BFDE6_4567.206__26S_rRNA` | `URS00007BFDE6_4567.206` | 144–2879 | 1B:29882213-29885098 | 643 |
-| `URS000035C26F_4567.443__5S_rRNA` | `URS000035C26F_4567.443` | 1–119 | 1B:37493377-37493495 | 34 |
+| `URS00007DC593_4567.200__chloroplast_16S_rRNA` | `URS00007DC593_4567.200` | 8–1485 | 1B:29877319-29878810 | 415 (CRW) |
+| `URS00007BFDE6_4567.206__chloroplast_23S_rRNA` | `URS00007BFDE6_4567.206` | 144–2879 | 1B:29882213-29885098 | 716 (CRW) |
+| `URS000035C26F_4567.443__5S_rRNA` | `URS000035C26F_4567.443` | 1–119 | 1B:37493377-37493495 | 34 (CRW) |
 
-Svevo.v1 does not carry complete rDNA units: the best 18S and 26S records are
-partial (1,478 of about 1,810 nt scored; 632 bits, against 1,785 for Arabidopsis's
-full-length 18S; 2,736 nt of 26S), and no 5.8S sits between them at GA. Treat the
-set as a partial yardstick.
+**The two large records are chloroplast rRNA, not nuclear 18S and 26S.** The builder
+found them with Rfam's eukaryotic SSU and LSU models (632 and 1,007 bits, against
+1,785 for Arabidopsis's full-length 18S) and named them 18S and 26S. They are 98.6 %
+and 98.1 % identical to maize chloroplast 16S and 23S rRNA (CRW), and the 16S starts
+with the bacterial-type `GGAGAGUUCGAUCCUGGCUCAG`: chloroplast DNA inserted on
+chromosome 1B, since Svevo.v1 carries no complete nuclear rDNA unit. They were renamed
+`chloroplast_16S_rRNA` and `chloroplast_23S_rRNA` (2026-12-04) and take the maize
+chloroplast CRW structures; the 5S takes the *T. monococcum* CRW structure
+(`scripts/rfeval_crw.py`, `MANIFEST-rfeval-crw.tsv`). The `rfam` column of
+`MANIFEST-rfeval.tsv` still records the eukaryotic models that found them. Reads from
+the chloroplast rRNA map to these records, so the set scores chloroplast rRNA and 5S
+only.
 
 The names only match runs on
 `release28/triticum_turgidum/reference/triticum_turgidum.Svevo.v1.filtered.gtf.gz`.

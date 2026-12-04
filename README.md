@@ -163,11 +163,16 @@ the 5.8S as well as the 25S/28S.
 - From a relative: *P. savastanoi* (16S *P. putida*, 23S *P. aeruginosa*, 5S
   *P. fluorescens*), *M. acetivorans* 5S (*M. barkeri*), *Arabidopsis* 5S
   (*B. vulgaris*), wheat 5S (*T. monococcum*) and zebrafish 5.8S (human), each at
-  95.9–97.5 % identity.
+  95.9–97.5 % identity, and wheat's chloroplast 16S and 23S (maize chloroplast,
+  98.6 % and 98.1 %).
 - Rfam stays where nothing passes: *B. subtilis* 5S (93.9 % to its own CRW 5S, a
   different operon), *L. monocytogenes* 5S, *M. acetivorans* 16S and 23S, zebrafish
-  18S, 28S and 5S (93 % at best), and wheat's 18S and 26S records, which are
-  chloroplast 16S and 23S (98.6 % and 98.1 % to maize chloroplast rRNA).
+  18S, 28S and 5S (93 % at best).
+
+Wheat's two large rRNA records were named 18S and 26S by the builder but are
+chloroplast 16S and 23S inserted in the nuclear genome, so they are now
+`chloroplast_16S_rRNA` and `chloroplast_23S_rRNA` (see
+`release28/triticum_turgidum/README.md`).
 
 The 5.8S is kept although its CRW structure is only 24–27 % paired (its other pairs
 are to the 25S/28S), so the builders' 30 % rule would drop it: run `rfeval_crw.py`

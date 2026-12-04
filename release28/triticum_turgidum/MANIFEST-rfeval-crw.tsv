@@ -1,2 +1,4 @@
 set	structure	source	length	paired	crw	aligned	identity	crw_pairs	mapped_pairs	noncanonical	pseudoknot_pairs	dropped	relative
+rrna_common	URS00007DC593_4567.200__chloroplast_16S_rRNA	CRW	1478	0.562	d.16.c.Z.mays	1.0	0.986	452	415	35	8	0	yes
+rrna_common	URS00007BFDE6_4567.206__chloroplast_23S_rRNA	CRW	2736	0.523	d.23.c.Z.mays	0.998	0.981	884	716	66	18	0	yes
 rrna_common	URS000035C26F_4567.443__5S_rRNA	CRW	119	0.571	d.5.e.T.monococcum	1.0	0.975	37	34	3	0	0	yes
